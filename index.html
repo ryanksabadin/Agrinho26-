@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 • Agro Forte, Futuro Sustentável</title>
+    <meta name="description" content="Agrinho 2026: Agro Forte, Futuro Sustentável. Tema oficial: Equilíbrio entre produção e meio ambiente. Conheça os concursos de Redação e Robótica do maior programa de educação do agro paranaense.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.05;
+        }
+
+        .glass {
+            background: rgba(9, 9, 11, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(63, 66, 70, 0.4);
+        }
+
+        .section-header {
+            font-size: 3.2rem;
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .agro-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .premium-card {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .premium-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+            border-color: #10b981;
+        }
+
+        .grain {
+            background-image: 
+                linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+            background-size: 4px 4px;
+        }
+
+        .wheat-bg {
+            background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22 fill=%22none%22%3E%3Cpath d=%22M45 15v60M30 25l15 10M60 25l-15 10M30 45l15 10M60 45l-15 10%22 stroke=%22%2310b981%22 stroke-opacity=%22008%22 stroke-width=%221.5%22/%3E%3C/svg%27');
+            background-size: 90px 90px;
+            opacity: 0.06;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white smooth-scroll overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="flex items-center justify-center w-11 h-11 bg-emerald-600 rounded-2xl shadow-inner">
+                        <i class="fa-solid fa-seedling text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-3xl tracking-tighter">AGRINHO</span>
+                        <span class="text-emerald-500 font-semibold text-xl">2026</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-10 text-sm font-medium">
+                    <a href="#o-tema" class="hover:text-emerald-400 transition-colors">O Tema</a>
+                    <a href="#concursos" class="hover:text-emerald-400 transition-colors">Concursos 2026</a>
+                    <a href="#impacto" class="hover:text-emerald-400 transition-colors">Impacto</a>
+                    <a href="#galeria" class="hover:text-emerald-400 transition-colors">Galeria</a>
+                </div>
+
+                <div class="flex items-center gap-x-4">
+                    <a href="#concursos"
+                       class="hidden md:block px-6 py-3 bg-white text-zinc-950 font-semibold rounded-3xl text-sm hover:bg-emerald-100 active:scale-[0.985] transition-all">
+                        Ver os concursos
+                    </a>
+                    
+                    <!-- Mobile Menu -->
+                    <button id="mobile-menu-btn"
+                            class="md:hidden w-11 h-11 flex items-center justify-center text-2xl text-emerald-400 hover:text-white transition-colors">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="relative min-h-[100dvh] flex items-center justify-center pt-20 bg-zinc-950 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(#111_0.8px,transparent_1px)] bg-[length:5px_5px]"></div>
+        <div class="absolute inset-0 wheat-bg"></div>
+        
+        <!-- Canvas Particles -->
+        <canvas id="particles-canvas" class="absolute inset-0 z-10"></canvas>
+        
+        <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/70 via-zinc-950/40 to-zinc-950 z-20"></div>
+        
+        <div class="relative z-30 max-w-5xl px-6 text-center">
+            <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl bg-white/5 border border-white/10 mb-6">
+                <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                <span class="text-sm font-medium tracking-[1px]">EDIÇÃO 2026 • TEMA OFICIAL</span>
+            </div>
+            
+            <h1 class="heading-serif text-7xl md:text-8xl lg:text-[92px] leading-[0.92] tracking-[-4.5px] mb-4">
+                AGRO FORTE.<br>
+                <span class="agro-gradient">FUTURO SUSTENTÁVEL.</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-2xl md:text-3xl text-zinc-300 font-light tracking-tight mb-4">
+                Equilíbrio entre produção e meio ambiente
+            </p>
+            
+            <p class="max-w-lg mx-auto text-lg text-zinc-400 mb-10">
+                O maior programa de educação do agro brasileiro convida você a conhecer e se inspirar com o tema de 2026.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#concursos"
+                   class="group px-10 py-4 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 transition-all text-lg font-semibold rounded-3xl flex items-center justify-center gap-x-3 shadow-xl shadow-emerald-950/50">
+                    <span>Conhecer os concursos</span>
+                    <i class="fa-solid fa-arrow-right group-active:translate-x-0.5 transition-transform"></i>
+                </a>
+                
+                <a href="#o-tema"
+                   class="px-8 py-4 border border-white/30 hover:bg-white/5 transition-all text-lg font-medium rounded-3xl flex items-center justify-center gap-x-2">
+                    <span>Explorar o tema</span>
+                </a>
+            </div>
+            
+            <div class="mt-16 flex justify-center">
+                <div class="flex items-center gap-x-8 text-xs tracking-[2px] text-zinc-500">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-calendar text-emerald-400"></i>
+                        <span>NOVEMBRO 2026 • CURITIBA-PR</span>
+                    </div>
+                    <div class="w-px h-3 bg-white/20"></div>
+                    <div>PARANÁ • BRASIL</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
+            <span class="text-[10px] tracking-[2px] text-zinc-500 mb-1">DESCUBRA MAIS</span>
+            <i class="fa-solid fa-chevron-down text-emerald-400 animate-bounce"></i>
+        </div>
+    </header>
+
+    <!-- SOBRE O TEMA -->
+    <section id="o-tema" class="max-w-7xl mx-auto px-6 pt-20 pb-16">
+        <div class="text-center mb-12">
+            <span class="text-emerald-400 text-sm tracking-[3px] font-semibold">TEMA OFICIAL 2026</span>
+            <h2 class="section-header mt-3">Agro Forte,<br>Futuro Sustentável</h2>
+            <p class="max-w-2xl mx-auto mt-4 text-xl text-zinc-300">Equilíbrio entre produção e meio ambiente</p>
+        </div>
+        
+        <div class="max-w-3xl mx-auto text-center text-lg text-zinc-300 leading-relaxed mb-12">
+            Produzir com força e excelência, ao mesmo tempo em que se preserva o meio ambiente para as próximas gerações. 
+            Esse é o desafio que o Agrinho 2026 propõe aos estudantes do Paraná.
+        </div>
+        
+        <!-- 4 Pilares -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
+            <div class="premium-card glass p-7 rounded-3xl border border-zinc-800">
+                <div class="w-12 h-12 flex items-center justify-center bg-emerald-950 rounded-2xl mb-5">
+                    <i class="fa-solid fa-tractor text-3xl text-emerald-400"></i>
+                </div>
+                <h4 class="font-semibold text-2xl mb-2">Produção Responsável</h4>
+                <p class="text-zinc-400">Alta produtividade aliada a práticas que respeitam o solo, a água e a biodiversidade.</p>
+            </div>
+            
+            <div class="premium-card glass p-7 rounded-3xl border border-zinc-800">
+                <div class="w-12 h-12 flex items-center justify-center bg-emerald-950 rounded-2xl mb-5">
+                    <i class="fa-solid fa-globe text-3xl text-emerald-400"></i>
+                </div>
+                <h4 class="font-semibold text-2xl mb-2">Equilíbrio Ambiental</h4>
+                <p class="text-zinc-400">Regeneração de ecossistemas, redução de emissões e economia circular no campo.</p>
+            </div>
+            
+            <div class="premium-card glass p-7 rounded-3xl border border-zinc-800">
+                <div class="w-12 h-12 flex items-center justify-center bg-emerald-950 rounded-2xl mb-5">
+                    <i class="fa-solid fa-microchip text-3xl text-emerald-400"></i>
+                </div>
+                <h4 class="font-semibold text-2xl mb-2">Inovação &amp; Tecnologia</h4>
+                <p class="text-zinc-400">Robótica, sensoriamento remoto, IA e soluções digitais que transformam o agro.</p>
+            </div>
+            
+            <div class="premium-card glass p-7 rounded-3xl border border-zinc-800">
+                <div class="w-12 h-12 flex items-center justify-center bg-emerald-950 rounded-2xl mb-5">
+                    <i class="fa-solid fa-users text-3xl text-emerald-400"></i>
+                </div>
+                <h4 class="font-semibold text-2xl mb-2">Protagonismo Jovem</h4>
+                <p class="text-zinc-400">Estudantes como agentes de transformação nas escolas e comunidades rurais.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCURSOS 2026 -->
+    <section id="concursos" class="max-w-7xl mx-auto px-6 py-20 bg-zinc-900/60 border-y border-zinc-800">
+        <div class="text-center mb-12">
+            <span class="text-emerald-400 text-sm font-bold tracking-[2px]">CONCURSOS OFICIAIS 2026</span>
+            <h2 class="section-header mt-3">Participe e faça a diferença</h2>
+            <p class="max-w-lg mx-auto mt-3 text-zinc-400">Dois grandes concursos para estudantes do Paraná desenvolverem ideias e projetos sobre o tema.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            <!-- Redação -->
+            <div class="premium-card glass border border-zinc-700 p-8 rounded-3xl">
+                <div class="flex items-center gap-x-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center">
+                        <i class="fa-solid fa-pen-nib text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-3xl">Concurso Redação</h3>
+                        <span class="text-xs px-3 py-1 rounded-full bg-amber-950 text-amber-400">PARANÁ NOTA 10</span>
+                    </div>
+                </div>
+                
+                <p class="text-zinc-300 mb-6">Escreva uma redação sobre o equilíbrio entre produção agrícola e preservação ambiental. Mostre sua visão para um agro forte e sustentável.</p>
+                
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between border-b border-zinc-700 pb-2">
+                        <span class="text-zinc-400">Público</span>
+                        <span class="font-medium">Estudantes da rede estadual</span>
+                    </div>
+                    <div class="flex justify-between border-b border-zinc-700 pb-2">
+                        <span class="text-zinc-400">Tema</span>
+                        <span class="font-medium">Agro forte, futuro sustentável</span>
+                    </div>
+                    <div class="flex justify-between border-b border-zinc-700 pb-2">
+                        <span class="text-zinc-400">Etapas</span>
+                        <span class="font-medium">Escolar → Regional → Estadual</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-zinc-400">Premiação</span>
+                        <span class="font-medium">Novembro 2026 • Curitiba</span>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-6 border-t border-zinc-700">
+                    <a href="https://www.sistemafaep.org.br/agrinho/" target="_blank"
+                       class="inline-flex items-center justify-center w-full py-3.5 border border-emerald-600 hover:bg-emerald-950 transition-colors rounded-3xl text-emerald-400 font-semibold text-sm">
+                        Acessar regulamento oficial <i class="fa-solid fa-external-link-alt ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Robótica -->
+            <div class="premium-card glass border border-zinc-700 p-8 rounded-3xl">
+                <div class="flex items-center gap-x-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+                        <i class="fa-solid fa-robot text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-3xl">Agrinho Robótica</h3>
+                        <span class="text-xs px-3 py-1 rounded-full bg-emerald-950 text-emerald-400">INOVAÇÃO TECNOLÓGICA</span>
+                    </div>
+                </div>
+                
+                <p class="text-zinc-300 mb-6">Desenvolva projetos de robótica e soluções tecnológicas que ajudem o campo a produzir mais com menor impacto ambiental.</p>
+                
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between border-b border-zinc-700 pb-2">
+                        <span class="text-zinc-400">Público</span>
+                        <span class="font-medium">Estudantes do Ensino Fundamental e Médio</span>
+                    </div>
+                    <div class="flex justify-between border-b border-zinc-700 pb-2">
+                        <span class="text-zinc-400">Tema</span>
+                        <span class="font-medium">Soluções tecnológicas para sustentabilidade no campo</span>
+                    </div>
+                    <div class="flex justify-between border-b border-zinc-700 pb-2">
+                        <span class="text-zinc-400">Etapas</span>
+                        <span class="font-medium">Escolar → Regional → Estadual</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-zinc-400">Premiação</span>
+                        <span class="font-medium">Novembro 2026 • Curitiba</span>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-6 border-t border-zinc-700">
+                    <a href="https://www.sistemafaep.org.br/agrinho/" target="_blank"
+                       class="inline-flex items-center justify-center w-full py-3.5 border border-emerald-600 hover:bg-emerald-950 transition-colors rounded-3xl text-emerald-400 font-semibold text-sm">
+                        Acessar regulamento oficial <i class="fa-solid fa-external-link-alt ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-10 text-sm text-zinc-400">
+            Consulte o site oficial do Sistema FAEP/SENAR-PR para prazos exatos e regulamentos completos.
+        </div>
+    </section>
+
+    <!-- IMPACTO -->
+    <section id="impacto" class="max-w-6xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <h2 class="section-header">Mais de 30 anos transformando o Paraná</h2>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-zinc-800 rounded-3xl overflow-hidden">
+            <div class="bg-zinc-900 p-8 text-center">
+                <div id="stat-years" class="stat-number text-6xl font-bold text-emerald-400">31</div>
+                <div class="mt-1 text-sm tracking-widest text-zinc-400">ANOS DE HISTÓRIA</div>
+            </div>
+            <div class="bg-zinc-900 p-8 text-center">
+                <div id="stat-students" class="stat-number text-6xl font-bold text-emerald-400">2.8</div>
+                <div class="mt-1 text-sm tracking-widest text-zinc-400">MILHÕES DE ESTUDANTES</div>
+            </div>
+            <div class="bg-zinc-900 p-8 text-center">
+                <div id="stat-schools" class="stat-number text-6xl font-bold text-emerald-400">1.850</div>
+                <div class="mt-1 text-sm tracking-widest text-zinc-400">ESCOLAS PARTICIPANTES</div>
+            </div>
+            <div class="bg-zinc-900 p-8 text-center">
+                <div id="stat-projects" class="stat-number text-6xl font-bold text-emerald-400">42k</div>
+                <div class="mt-1 text-sm tracking-widest text-zinc-400">PROJETOS REALIZADOS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="max-w-7xl mx-auto px-6 pb-20">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <span class="text-emerald-400 text-sm font-bold tracking-widest">MOMENTOS QUE INSPIRAM</span>
+                <h3 class="text-4xl font-bold tracking-tight">Galeria do Agrinho</h3>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="group aspect-[4/3] overflow-hidden rounded-3xl relative">
+                <img src="https://picsum.photos/id/1018/600/450" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Estudantes em atividade no campo">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 text-sm font-medium">Visita técnica • 2025</div>
+            </div>
+            <div class="group aspect-[4/3] overflow-hidden rounded-3xl relative">
+                <img src="https://picsum.photos/id/201/600/450" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Equipe de robótica">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 text-sm font-medium">Final da Robótica • 2025</div>
+            </div>
+            <div class="group aspect-[4/3] overflow-hidden rounded-3xl relative">
+                <img src="https://picsum.photos/id/292/600/450" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Premiação de redação">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 text-sm font-medium">Premiação Redação • Curitiba</div>
+            </div>
+            <div class="group aspect-[4/3] overflow-hidden rounded-3xl relative">
+                <img src="https://picsum.photos/id/160/600/450" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Ação sustentável">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 text-sm font-medium">Ação de reflorestamento</div>
+            </div>
+            <div class="group aspect-[4/3] overflow-hidden rounded-3xl relative">
+                <img src="https://picsum.photos/id/251/600/450" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Oficina com estudantes">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 text-sm font-medium">Oficina de sustentabilidade</div>
+            </div>
+            <div class="group aspect-[4/3] overflow-hidden rounded-3xl relative">
+                <img src="https://picsum.photos/id/312/600/450" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Cerimônia de encerramento">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 text-sm font-medium">Encerramento 30 anos • 2025</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <div class="max-w-4xl mx-auto px-6 pb-24 text-center">
+        <div class="glass border border-emerald-900/40 rounded-3xl p-12 md:p-16">
+            <h2 class="text-5xl md:text-6xl font-bold tracking-tighter leading-none">O futuro do agro<br>é construído por quem começa hoje.</h2>
+            <p class="mt-6 text-xl text-zinc-300 max-w-md mx-auto">Conheça, inspire-se e acompanhe o Agrinho 2026.</p>
+            
+            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://www.sistemafaep.org.br/agrinho/" target="_blank"
+                   class="px-10 py-4 bg-emerald-600 hover:bg-emerald-500 transition-all text-lg font-semibold rounded-3xl inline-flex items-center justify-center gap-x-3">
+                    Acessar site oficial do Agrinho
+                </a>
+                <a href="https://www.instagram.com/" target="_blank"
+                   class="px-8 py-4 border border-white/30 hover:bg-white/5 transition-all text-lg font-medium rounded-3xl inline-flex items-center justify-center gap-x-2">
+                    Seguir no Instagram
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-zinc-800 bg-black py-10">
+        <div class="max-w-7xl mx-auto px-6 text-sm">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-y-4 text-zinc-400">
+                <div>
+                    © 2026 Sistema FAEP / SENAR-PR • Governo do Paraná
+                </div>
+                <div class="flex items-center gap-x-5">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+                <div class="text-xs">Feito com paixão pelo agro sustentável</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind
+        function initializeTailwind() {
+            // already handled by CDN
+        }
+        
+        // Particles
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+            
+            const particles = [];
+            const particleCount = 80;
+            
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 3.2 + 1.1;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * 0.5 - 0.25;
+                    this.alpha = Math.random() * 0.55 + 0.25;
+                }
+                
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    if (this.x < 0 || this.x > width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > height) this.speedY *= -1;
+                    this.y += Math.sin(Date.now() / 850 + this.x) * 0.12;
+                }
+                
+                draw() {
+                    ctx.fillStyle = `rgba(16, 185, 129, ${this.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            function createParticles() {
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle());
+                }
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.update();
+                    p.draw();
+                    
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 105) {
+                            ctx.strokeStyle = `rgba(16, 185, 129, ${0.07 * (1 - distance / 105)})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            
+            function handleResize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            
+            window.addEventListener('resize', handleResize);
+            createParticles();
+            animate();
+        }
+        
+        // Animated counters
+        function animateCounters() {
+            const counters = [
+                { id: 'stat-years', target: 31 },
+                { id: 'stat-students', target: 2.8, decimals: 1 },
+                { id: 'stat-schools', target: 1850 },
+                { id: 'stat-projects', target: 42000 }
+            ];
+            
+            counters.forEach(counter => {
+                const el = document.getElementById(counter.id);
+                if (!el) return;
+                
+                const duration = 2100;
+                const startTime = performance.now();
+                
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    
+                    let current;
+                    if (counter.decimals) {
+                        current = (counter.target * eased).toFixed(1);
+                    } else {
+                        current = Math.floor(counter.target * eased);
+                    }
+                    
+                    el.textContent = current;
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        el.textContent = counter.target;
+                    }
+                }
+                
+                requestAnimationFrame(update);
+            });
+        }
+        
+        // Mobile menu
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            
+            btn.addEventListener('click', () => {
+                const menu = document.createElement('div');
+                menu.className = `fixed inset-0 z-[200] bg-zinc-950/95 flex flex-col pt-24 px-6 md:hidden`;
+                menu.innerHTML = `
+                    <div class="flex flex-col text-2xl font-medium gap-y-8">
+                        <a href="#o-tema" class="hover:text-emerald-400">O Tema</a>
+                        <a href="#concursos" class="hover:text-emerald-400">Concursos 2026</a>
+                        <a href="#impacto" class="hover:text-emerald-400">Impacto</a>
+                        <a href="#galeria" class="hover:text-emerald-400">Galeria</a>
+                    </div>
+                `;
+                document.body.appendChild(menu);
+                
+                menu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => menu.remove());
+                });
+                
+                menu.addEventListener('click', (e) => {
+                    if (e.target === menu) menu.remove();
+                });
+            });
+        }
+        
+        // Navbar scroll effect
+        function initNavbar() {
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 80) {
+                    nav.style.background = 'rgba(9, 9, 11, 0.95)';
+                } else {
+                    nav.style.background = 'rgba(9, 9, 11, 0.75)';
+                }
+            });
+        }
+        
+        // Main init
+        function init() {
+            initializeTailwind();
+            initParticles();
+            animateCounters();
+            initMobileMenu();
+            initNavbar();
+            
+            // Easter egg
+            let keys = '';
+            document.addEventListener('keypress', function(e) {
+                keys += e.key.toLowerCase();
+                if (keys.length > 5) keys = keys.slice(-5);
+                if (keys === 'agro') {
+                    const canvas = document.getElementById('particles-canvas');
+                    canvas.style.transition = 'filter 400ms';
+                    canvas.style.filter = 'hue-rotate(90deg) saturate(1.5)';
+                    setTimeout(() => {
+                        canvas.style.filter = 'none';
+                    }, 1200);
+                    keys = '';
+                }
+            });
+            
+            console.log('%c[Agrinho 2026] Página carregada com sucesso (sem coleta de dados).', 'color:#166534');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
